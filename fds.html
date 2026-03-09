@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✂️ Sticker Factory</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFE347;--p:#FF5FA0;--b:#4FC3F7;--pu:#B388FF;--g:#69F0AE;--o:#FF8A65;--r:#FF5252;--dk:#1A1A2E}
+body{font-family:'Nunito',sans-serif;background:#EEF7FF;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 20%,rgba(255,227,71,.1) 0%,transparent 40%),radial-gradient(circle at 90% 75%,rgba(255,95,160,.1) 0%,transparent 40%);pointer-events:none;z-index:0}
+header{background:linear-gradient(135deg,#FF5FA0,#FF8A65 50%,#FFE347);text-align:center;padding:2rem 1rem 1.8rem;overflow:hidden;box-shadow:0 6px 30px rgba(255,95,160,.4);position:relative}
+header::after{content:'🎨 ✂️ 🌟 💥 🎀 ✨';position:absolute;bottom:4px;left:0;right:0;font-size:1.1rem;letter-spacing:10px;opacity:.22}
+h1{font-family:'Boogaloo',cursive;font-size:clamp(2.4rem,7vw,4rem);color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,.2);letter-spacing:4px}
+.hd-sub{font-size:.9rem;color:rgba(255,255,255,.95);font-weight:700;margin-top:.5rem;background:rgba(0,0,0,.15);display:inline-block;padding:.3rem 1.5rem;border-radius:50px}
+.wrap{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;z-index:1}
+.card{background:#FFFEF5;border-radius:28px;padding:2rem;margin:1.5rem 0;border:4px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.07),0 18px 40px rgba(0,0,0,.08)}
+.ctitle{font-family:'Boogaloo',cursive;font-size:2rem;text-align:center;margin-bottom:1.5rem;letter-spacing:1px}
+.inp{display:block;width:100%;padding:.85rem 1.2rem;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;border:3px solid #E8E8E8;border-radius:16px;margin:.7rem 0;background:#fff;outline:none;transition:border-color .2s,transform .1s}
+.inp:focus{border-color:var(--p);transform:scale(1.01);box-shadow:0 0 0 4px rgba(255,95,160,.12)}
+.btn{font-family:'Boogaloo',cursive;font-size:1.1rem;letter-spacing:1px;padding:.85rem 1.6rem;border:none;border-radius:16px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:.4rem}
+.bp{background:var(--p);color:#fff;box-shadow:0 6px 0 #C02070}
+.by{background:var(--y);color:var(--dk);box-shadow:0 6px 0 #C8B400}
+.bb{background:var(--b);color:var(--dk);box-shadow:0 6px 0 #0288A0}
+.bg{background:var(--g);color:var(--dk);box-shadow:0 6px 0 #00A865}
+.bpu{background:var(--pu);color:var(--dk);box-shadow:0 6px 0 #7B52D0}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.05)}
+.btn:active{transform:translateY(4px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.brow{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1rem}
+.ws{display:grid;grid-template-columns:1fr 330px;gap:1.5rem}
+@media(max-width:800px){.ws{grid-template-columns:1fr}}
+.cwrap{border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 0 rgba(0,0,0,.09),0 20px 40px rgba(0,0,0,.1)}
+#cv{display:block;width:100%;height:440px;cursor:crosshair;touch-action:none;background:#fff}
+.tp{display:flex;flex-direction:column;gap:.9rem}
+.tbox{background:#fff;border-radius:18px;padding:1.1rem;border:3px solid #F0F0F0}
+.ttl{font-family:'Boogaloo',cursive;font-size:1.15rem;color:var(--dk);margin-bottom:.7rem}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+.cd{aspect-ratio:1;border-radius:11px;cursor:pointer;border:3px solid transparent;transition:all .15s;box-shadow:0 3px 0 rgba(0,0,0,.13)}
+.cd:hover{transform:scale(1.15) rotate(5deg)}
+.cd.on{border-color:var(--dk);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--dk);transform:scale(1.12)}
+.brow2{display:flex;align-items:center;gap:.8rem;margin-top:.7rem}
+input[type=range]{flex:1;accent-color:var(--p)}
+.bdot{background:var(--dk);border-radius:50%;transition:all .2s}
+.mtabs{display:flex;gap:.4rem;background:#F2F2F2;border-radius:12px;padding:.25rem;margin-bottom:.8rem}
+.mt{flex:1;padding:.45rem;text-align:center;border-radius:9px;font-family:'Boogaloo',cursive;font-size:.88rem;cursor:pointer;transition:all .15s;color:#888}
+.mt.on{background:#fff;color:var(--dk);box-shadow:0 2px 8px rgba(0,0,0,.09)}
+.egrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+.eb{aspect-ratio:1;border:2px solid #EBEBEB;border-radius:9px;background:#fff;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.eb:hover{border-color:var(--p);transform:scale(1.1) rotate(5deg);background:#FFF0F5}
+.upz{border:4px dashed var(--b);border-radius:18px;padding:1.5rem 1rem;text-align:center;background:#F0FAFF;cursor:pointer;transition:all .2s}
+.upz:hover{background:#E0F5FF;border-color:var(--p)}
+.upv{max-width:100%;max-height:180px;border-radius:14px;margin:1rem auto;display:block;border:4px solid #fff;box-shadow:0 6px 0 #CCC}
+.msg{text-align:center;padding:.75rem 1.2rem;border-radius:14px;font-family:'Boogaloo',cursive;font-size:1.05rem;margin:.7rem 0;animation:pop .3s ease}
+.mok{background:#DFFFEA;color:#006B32;border:3px solid var(--g)}
+.mer{background:#FFDDE0;color:#8B0000;border:3px solid var(--r)}
+.min{background:#E3F0FF;color:#003080;border:3px solid var(--b)}
+.mw{background:#FFF8DC;color:#7A5800;border:3px solid var(--y)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.spin{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.aigg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1rem;margin-top:1.5rem}
+.aic{background:#fff;border-radius:18px;border:3px solid #eee;overflow:hidden;cursor:pointer;transition:all .2s;box-shadow:0 6px 0 #DDD,0 8px 20px rgba(0,0,0,.08)}
+.aic:hover{transform:translateY(-4px) rotate(1deg);border-color:var(--p)}
+.aic canvas{display:block;width:100%}
+.ail{font-family:'Boogaloo',cursive;font-size:.95rem;text-align:center;padding:.45rem;background:var(--y);color:var(--dk)}
+.qtags{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.qt{background:#fff;border:2px solid #E0E0E0;border-radius:50px;padding:.28rem .85rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s}
+.qt:hover{border-color:var(--p);background:#FFF0F5;transform:scale(1.05)}
+.airow{display:flex;gap:.8rem;flex-wrap:wrap}
+.airow .inp{flex:1;min-width:180px;margin:0}
+#ubadge{position:fixed;top:12px;right:12px;background:#fff;border-radius:50px;padding:.4rem 1rem;font-family:'Boogaloo',cursive;font-size:.95rem;box-shadow:0 4px 15px rgba(0,0,0,.12);z-index:100;display:none;align-items:center;gap:.4rem}
+footer{text-align:center;padding:2rem;font-family:'Boogaloo',cursive;font-size:.95rem;color:#aaa;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div id="ubadge">👤 <span id="bname"></span></div>
+<header>
+<h1>✂️ STICKER FACTORY</h1>
+<div class="hd-sub">🎨 Ilustraciones IA · Sube fotos · Dibuja · Envía a coolstickers98@gmail.com ✨</div>
+</header>
+<div class="wrap">
+
+<!-- REGISTER -->
+<section id="regsec">
+<div class="card" style="max-width:460px;margin:2rem auto">
+<div class="ctitle" style="color:var(--p)">🚀 ¡REGÍSTRATE PRIMERO!</div>
+<form onsubmit="event.preventDefault();doReg()">
+<input type="text" id="rn" class="inp" placeholder="👤 Tu nombre" required autocomplete="off">
+<input type="email" id="re" class="inp" placeholder="📧 Tu email" required autocomplete="off">
+<input type="password" id="rp" class="inp" placeholder="🔒 Contraseña" required autocomplete="off">
+<div class="brow"><button type="submit" class="btn bp" style="width:100%;justify-content:center;font-size:1.3rem">🎨 ¡CREAR STICKERS YA!</button></div>
+</form>
+<div id="rmsg"></div>
+</div>
+</section>
+
+<!-- APP -->
+<section id="appsec" style="display:none">
+
+<div class="card">
+<div class="ctitle" style="color:var(--p)">🎨 MI LIENZO DE STICKER</div>
+<div class="ws">
+<div>
+<div class="cwrap"><canvas id="cv"></canvas></div>
+<div class="brow">
+<button class="btn bp" onclick="clearC()">🧹 Limpiar</button>
+<button class="btn bg" onclick="dlS()">💾 Guardar PNG</button>
+<button class="btn bb" id="sbtn" onclick="sendE()">📧 Enviar sticker</button>
+</div>
+<div id="cmsg"></div>
+</div>
+<div class="tp">
+<div class="tbox">
+<div class="mtabs">
+<div class="mt on" onclick="setM('draw',this)">✏️ Dibujar</div>
+<div class="mt" onclick="setM('erase',this)">🧹 Borrar</div>
+<div class="mt" onclick="setM('fill',this)">🪣 Relleno</div>
+</div>
+<div class="ttl">🎨 Color</div>
+<div class="pal" id="pal"></div>
+<div class="brow2">
+<span style="font-size:.82rem;font-weight:700">Tamaño:</span>
+<input type="range" id="bsz" min="3" max="50" value="18">
+<div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center"><div class="bdot" id="bv" style="width:18px;height:18px"></div></div>
+</div>
+</div>
+<div class="tbox">
+<div class="ttl">😀 Añadir emoji</div>
+<div class="egrid" id="egrid"></div>
+</div>
+<div class="tbox">
+<div class="ttl">📸 Subir imagen</div>
+<div class="upz" onclick="document.getElementById('iup').click()">
+<div style="font-size:2rem">📁</div>
+<div style="font-weight:700;font-size:.88rem;margin-top:.3rem">Toca para elegir foto</div>
+</div>
+<input type="file" id="iup" accept="image/*" style="display:none">
+<div id="upa"></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="ctitle" style="color:var(--pu)">🤖 IA STICKER MAGIC</div>
+<p style="text-align:center;font-weight:700;color:#666;margin-bottom:1rem">Describe lo que quieres y la IA crea 4 stickers ilustrados estilo cartoon</p>
+<div class="qtags" id="qtags"></div>
+<div class="airow">
+<input type="text" id="aip" class="inp" placeholder="Ej: tiburón kawaii con helado, gato astronauta...">
+<button class="btn bpu" id="aibtn" onclick="genAI()">✨ Generar</button>
+</div>
+<div id="aimsg"></div>
+<div class="aigg" id="aigg"></div>
+</div>
+
+</section>
+</div>
+<footer>STICKER FACTORY 2026 ✂️ Hecho con 💖 y mucho estilo</footer>
+
+<script>
+const DEST='coolstickers98@gmail.com';
+let user=null,mode='draw',col='#FF5FA0',bsz=18,painting=false,lp={x:0,y:0};
+const cv=document.getElementById('cv');cv.width=460;cv.height=440;const ctx=cv.getContext('2d');
+
+function initC(){var parent=cv.parentElement;var w=parent&&parent.clientWidth>20?parent.clientWidth-10:460;cv.width=w;cv.height=440;ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=bsz;ctx.strokeStyle=col;}
+function gp(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)}}
+function gpt(e){return gp(e.touches[0])}
+function paint(p){
+  if(mode==='fill'){ff(Math.round(p.x),Math.round(p.y),col);painting=false;return}
+  const sz=mode==='erase'?bsz*2:bsz;
+  ctx.lineWidth=sz;ctx.strokeStyle=mode==='erase'?'#fff':col;
+  ctx.beginPath();ctx.moveTo(lp.x,lp.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(p.x,p.y);lp=p
+}
+cv.addEventListener('mousedown',e=>{painting=true;lp=gp(e);paint(gp(e))});
+cv.addEventListener('mousemove',e=>{if(!painting)return;paint(gp(e))});
+cv.addEventListener('mouseup',()=>{painting=false;ctx.beginPath()});
+cv.addEventListener('mouseleave',()=>{painting=false;ctx.beginPath()});
+cv.addEventListener('touchstart',e=>{e.preventDefault();painting=true;lp=gpt(e);paint(gpt(e))},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(!painting)return;paint(gpt(e))},{passive:false});
+cv.addEventListener('touchend',()=>{painting=false;ctx.beginPath()});
+
+function ff(sx,sy,fc){
+  const id=ctx.getImageData(0,0,cv.width,cv.height),d=id.data;
+  const i0=(sy*cv.width+sx)*4,sr=d[i0],sg=d[i0+1],sb=d[i0+2];
+  const fr=parseInt(fc.slice(1,3),16),fg=parseInt(fc.slice(3,5),16),fb=parseInt(fc.slice(5,7),16);
+  if(sr===fr&&sg===fg&&sb===fb)return;
+  const w=cv.width,h=cv.height,stk=[[sx,sy]];let lim=80000;
+  function ok(i){return Math.abs(d[i]-sr)<35&&Math.abs(d[i+1]-sg)<35&&Math.abs(d[i+2]-sb)<35}
+  function set(i){d[i]=fr;d[i+1]=fg;d[i+2]=fb;d[i+3]=255}
+  while(stk.length&&lim-->0){const[x,y]=stk.pop();if(x<0||x>=w||y<0||y>=h)continue;const i=(y*w+x)*4;if(!ok(i))continue;set(i);stk.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+  ctx.putImageData(id,0,0)
+}
+
+const COLS=['#FF5FA0','#FFE347','#4FC3F7','#B388FF','#69F0AE','#FF8A65','#FF5252','#26C6DA','#FFCC02','#F48FB1','#80CBC4','#CE93D8','#A5D6A7','#90CAF9','#FFAB40','#EF9A9A','#80DEEA','#C5E1A5','#FFE082','#000000'];
+const EMJS=['😀','❤️','⭐','🌈','🔥','💎','🎵','🌸','🦋','🦄','🍕','🎮','👑','🌺','🐱','🦈','🎀','✨','🍦','🎯'];
+const PRMTS=['tiburón kawaii','gato astronauta','helado arcoíris','unicornio glitter','pizza feliz','corazón con alas','planeta cool','bomba colores','dragón chibi','dino con gafas','flor neon','robot bailarín'];
+
+function buildPal(){
+  const p=document.getElementById('pal');
+  COLS.forEach(c=>{const d=document.createElement('div');d.className='cd'+(c===col?' on':'');d.style.background=c;d.onclick=()=>{col=c;ctx.strokeStyle=c;document.querySelectorAll('.cd').forEach(x=>x.classList.remove('on'));d.classList.add('on');document.getElementById('bv').style.background=c};p.appendChild(d)});
+  document.getElementById('bv').style.background=col
+}
+function buildEmoji(){
+  const g=document.getElementById('egrid');
+  EMJS.forEach(em=>{const b=document.createElement('div');b.className='eb';b.textContent=em;b.onclick=()=>{ctx.font=`${Math.max(bsz*2,30)}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(em,cv.width/2+(Math.random()-.5)*120,cv.height/2+(Math.random()-.5)*120)};g.appendChild(b)})
+}
+function buildQTags(){
+  const c=document.getElementById('qtags');
+  PRMTS.forEach(p=>{const t=document.createElement('div');t.className='qt';t.textContent='✦ '+p;t.onclick=()=>{document.getElementById('aip').value=p;genAI()};c.appendChild(t)})
+}
+document.getElementById('bsz').addEventListener('input',function(){bsz=+this.value;const s=Math.min(bsz,30);const bv=document.getElementById('bv');bv.style.width=s+'px';bv.style.height=s+'px'});
+function setM(m,el){mode=m;document.querySelectorAll('.mt').forEach(t=>t.classList.remove('on'));el.classList.add('on')}
+function clearC(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);sm('cmsg','✅ Lienzo limpio!','ok')}
+
+document.getElementById('iup').addEventListener('change',function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{document.getElementById('upa').innerHTML=`<img src="${ev.target.result}" id="upv" class="upv"><div class="brow"><button class="btn by" onclick="placeImg()">➕ Poner en lienzo</button></div>`};
+  r.readAsDataURL(f)
+});
+function placeImg(){
+  const img=document.getElementById('upv');if(!img)return;
+  const tmp=new Image();tmp.onload=()=>{const mw=cv.width*.85,mh=cv.height*.85;let w=tmp.width,h=tmp.height;if(w>mw){h*=mw/w;w=mw}if(h>mh){w*=mh/h;h=mh}ctx.drawImage(tmp,(cv.width-w)/2,(cv.height-h)/2,w,h);sm('cmsg','✅ Imagen colocada!','ok')};tmp.src=img.src
+}
+
+// ── IA: genera SVG detallado del objeto pedido ──────────────────────────────
+async function genAI(){
+  const prompt=document.getElementById('aip').value.trim();
+  if(!prompt){sm('aimsg','⚠️ Escribe algo primero','w');return}
+  const ab=document.getElementById('aibtn');
+  ab.disabled=true;ab.innerHTML='<span class="spin"></span> Creando stickers...';
+  sm('aimsg','<span class="spin"></span> La IA está dibujando 4 versiones de tu sticker... ✨','in');
+  document.getElementById('aigg').innerHTML='';
+
+  const estilos=[
+    {nombre:'✨ Kawaii',  desc:'kawaii japonés tierno: ojos enormes brillantes tipo anime, mejillas rosadas sonrojadas, expresión feliz adorable, colores pastel suaves (rosa bebé, lila, celeste, amarillo pálido), contornos negros finos, pequeños brillos en los ojos'},
+    {nombre:'💥 Cartoon', desc:'cartoon americano vibrante estilo Cartoon Network: contornos negros MUY GRUESOS (stroke 6px), colores primarios saturados y brillantes, expresión exagerada y dinámica, sombras simples, estilo bold y energético'},
+    {nombre:'🌈 Unicornio',desc:'mágico y colorido: colores arcoíris vibrantes (rojo, naranja, amarillo, verde, azul, violeta), brillos y destellos dorados, nubes, estrellas, efecto mágico con sparkles, muy colorido y fantástico'},
+    {nombre:'🔥 Holo',    desc:'holográfico moderno: gradientes de colores neón (fucsia, cyan, amarillo neón, verde eléctrico), contornos brillantes, efecto cromado, muy detallado con texturas, estilo moderno y llamativo'}
+  ];
+
+  const grid=document.getElementById('aigg');
+
+  // Generar las 4 versiones (secuencial para no saturar la API)
+  for(let i=0;i<4;i++){
+    sm('aimsg',`<span class="spin"></span> Dibujando versión ${i+1}/4... ${estilos[i].nombre}  ✨`,'in');
+    let canvas;
+    try{
+      canvas=await mkAI(prompt, estilos[i].desc);
+    }catch(e){
+      canvas=mkFb(prompt,i);
+    }
+    const card=document.createElement('div');
+    card.className='aic';
+    canvas.style.cssText='display:block;width:100%;height:auto;';
+    card.appendChild(canvas);
+    const lbl=document.createElement('div');
+    lbl.className='ail';
+    lbl.textContent=estilos[i].nombre;
+    card.appendChild(lbl);
+    card.onclick=(()=>{const c=canvas;return()=>{placeAI(c);sm('cmsg','✅ Sticker colocado! 🎨','ok');}})();
+    grid.appendChild(card);
+  }
+
+  sm('aimsg','✅ ¡4 stickers listos! Toca uno para añadirlo al lienzo 🎨','ok');
+  ab.disabled=false;ab.innerHTML='✨ Generar';
+}
+
+async function mkAI(prompt, estilo){
+  const oc=document.createElement('canvas');
+  oc.width=400;oc.height=400;
+  const g=oc.getContext('2d');
+
+  const instruccion=`Eres el mejor ilustrador SVG del mundo, especializado en stickers cartoon ultra-detallados.
+
+CREA UN SVG STICKER DE: "${prompt}"
+ESTILO VISUAL: ${estilo}
+
+INSTRUCCIONES CRÍTICAS — SIGUE CADA UNA:
+
+1. REPRESENTA EXACTAMENTE lo pedido de forma reconocible y detallada:
+   - Si es un animal: dibuja cuerpo completo con cabeza, orejas, ojos, nariz, boca, patas, cola, pelaje/textura
+   - Si es un objeto: dibuja todos sus componentes con perspectiva y detalles
+   - Si piden colores específicos (ej: "colores de unicornio"): APLICA esos colores al objeto/animal
+   - La figura debe ocupar el 80% del canvas, centrada
+
+2. SVG TÉCNICO:
+   - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+   - Fondo: <rect width="400" height="400" fill="white" rx="40"/>
+   - USA MUCHOS paths, circles, ellipses, polygons con detalles reales
+   - MÍNIMO 20 elementos SVG distintos para que sea detallado
+   - Gradientes con <defs><linearGradient> o <radialGradient> para dar volumen
+   - Sombras con <filter> si es posible
+
+3. EFECTO STICKER REAL:
+   - Capa de sombra exterior: duplica la figura principal con fill="rgba(0,0,0,0.15)" desplazada 4px
+   - Borde blanco grueso (stroke="white" stroke-width="10") debajo de cada forma principal
+   - Contorno negro (stroke="#111" stroke-width="3") encima de cada forma
+
+4. CALIDAD:
+   - Colores VIBRANTES y múltiples, no monocromático
+   - Detalles en la cara: ojos con brillo blanco, pupilas, pestañas
+   - Textura o patrón en el cuerpo si aplica
+   - Pequeños detalles decorativos: estrellitas, brillos, corazones alrededor
+
+RESPONDE ÚNICAMENTE con el SVG completo. Empieza con <svg y termina con </svg>. CERO texto adicional.`;
+
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:8000,
+      messages:[{role:'user',content:instruccion}]
+    })
+  });
+
+  if(!res.ok) throw new Error('API error '+res.status);
+  const data=await res.json();
+  const txt=(data.content?.[0]?.text||'').trim();
+
+  // Extraer SVG — buscar desde primer <svg hasta último </svg>
+  const start=txt.indexOf('<svg');
+  const end=txt.lastIndexOf('</svg>')+6;
+  if(start===-1||end<=6) throw new Error('no svg found');
+  let svgTxt=txt.substring(start,end);
+
+  // Normalizar tamaño
+  svgTxt=svgTxt.replace(/<svg([^>]*)>/i,(m,attrs)=>{
+    attrs=attrs.replace(/width="[^"]*"/ig,'').replace(/height="[^"]*"/ig,'');
+    if(!/viewBox/i.test(attrs)) attrs+=' viewBox="0 0 400 400"';
+    return `<svg${attrs} width="400" height="400" xmlns="http://www.w3.org/2000/svg">`;
+  });
+
+  // Renderizar SVG en canvas
+  await new Promise((resolve,reject)=>{
+    const blob=new Blob([svgTxt],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const img=new Image();
+    img.onload=()=>{
+      g.fillStyle='#fff';
+      g.fillRect(0,0,400,400);
+      g.drawImage(img,0,0,400,400);
+      URL.revokeObjectURL(url);
+      resolve();
+    };
+    img.onerror=()=>{
+      URL.revokeObjectURL(url);
+      // Intentar renderizar con innerHTML como fallback
+      const div=document.createElement('div');
+      div.style.cssText='position:fixed;left:-9999px;top:-9999px;width:400px;height:400px;';
+      div.innerHTML=svgTxt;
+      document.body.appendChild(div);
+      const svgEl=div.querySelector('svg');
+      if(svgEl){
+        const xmlS=new XMLSerializer();
+        const str=xmlS.serializeToString(svgEl);
+        const b64='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(str)));
+        const img2=new Image();
+        img2.onload=()=>{g.drawImage(img2,0,0,400,400);document.body.removeChild(div);resolve();};
+        img2.onerror=()=>{document.body.removeChild(div);reject(new Error('render2'))};
+        img2.src=b64;
+      }else{
+        document.body.removeChild(div);
+        reject(new Error('no svg el'));
+      }
+    };
+    img.src=url;
+  });
+
+  return oc;
+}
+
+function mkFb(prompt,v){
+  // Fallback: dibujar sticker con canvas directo si SVG falla
+  const c=document.createElement('canvas');c.width=400;c.height=400;
+  const g=c.getContext('2d');
+  const paletas=[
+    ['#FF5FA0','#FF9DC8','#FFE347','#FF3377','#FFC0E0'],
+    ['#4FC3F7','#B388FF','#69F0AE','#0091EA','#7C4DFF'],
+    ['#FF6E40','#FF3D00','#FFAB40','#DD2C00','#FFD180'],
+    ['#B388FF','#EA80FC','#82B1FF','#7C4DFF','#E040FB']
+  ];
+  const pal=paletas[v%4];
+
+  // Fondo blanco redondeado
+  g.fillStyle='#fff';g.fillRect(0,0,400,400);
+
+  // Sombra
+  g.shadowColor='rgba(0,0,0,0.2)';g.shadowBlur=20;g.shadowOffsetY=8;
+
+  // Cuerpo principal (forma de sticker)
+  const gr1=g.createRadialGradient(200,180,30,200,180,140);
+  gr1.addColorStop(0,pal[1]);gr1.addColorStop(1,pal[0]);
+  g.beginPath();g.ellipse(200,220,130,110,0,0,Math.PI*2);
+  g.fillStyle=gr1;g.fill();
+  g.shadowColor='transparent';
+  g.strokeStyle='#111';g.lineWidth=5;g.stroke();
+
+  // Cabeza
+  const gr2=g.createRadialGradient(200,130,20,200,130,90);
+  gr2.addColorStop(0,pal[2]);gr2.addColorStop(1,pal[0]);
+  g.beginPath();g.ellipse(200,130,90,85,0,0,Math.PI*2);
+  g.fillStyle=gr2;g.fill();g.strokeStyle='#111';g.lineWidth=5;g.stroke();
+
+  // Orejas
+  [[-65,-30],[65,-30]].forEach(([ox,oy])=>{
+    g.beginPath();g.ellipse(200+ox,130+oy,25,32,ox<0?-0.4:0.4,0,Math.PI*2);
+    g.fillStyle=pal[3];g.fill();g.strokeStyle='#111';g.lineWidth=4;g.stroke();
+    g.beginPath();g.ellipse(200+ox,130+oy,14,20,ox<0?-0.4:0.4,0,Math.PI*2);
+    g.fillStyle=pal[4];g.fill();
+  });
+
+  // Ojos
+  [[-32,125],[32,125]].forEach(([ox,oy])=>{
+    g.beginPath();g.ellipse(200+ox,oy,18,20,0,0,Math.PI*2);
+    g.fillStyle='white';g.fill();g.strokeStyle='#111';g.lineWidth=3;g.stroke();
+    g.beginPath();g.ellipse(200+ox,oy,10,12,0,0,Math.PI*2);
+    g.fillStyle='#111';g.fill();
+    g.beginPath();g.ellipse(200+ox-4,oy-4,4,4,0,0,Math.PI*2);
+    g.fillStyle='white';g.fill();
+  });
+
+  // Nariz
+  g.beginPath();
+  g.moveTo(200,148);g.lineTo(194,158);g.lineTo(206,158);g.closePath();
+  g.fillStyle=pal[3];g.fill();g.strokeStyle='#111';g.lineWidth=2;g.stroke();
+
+  // Boca sonriente
+  g.beginPath();g.arc(200,165,14,0.1,Math.PI-0.1);
+  g.strokeStyle='#111';g.lineWidth=3;g.stroke();
+
+  // Mejillas
+  [[-45,155],[45,155]].forEach(([ox,oy])=>{
+    g.beginPath();g.ellipse(200+ox,oy,18,10,0,0,Math.PI*2);
+    g.fillStyle='rgba(255,150,150,0.5)';g.fill();
+  });
+
+  // Decoraciones alrededor
+  ['⭐','✨','💫','🌟'].forEach((em,i)=>{
+    const ang=i*(Math.PI/2);
+    const rx=190+Math.cos(ang)*170;
+    const ry=200+Math.sin(ang)*170;
+    g.font='28px serif';g.textAlign='center';g.textBaseline='middle';
+    g.fillText(em,rx,ry);
+  });
+
+  // Texto del prompt
+  g.fillStyle='#333';g.font='bold 16px Arial';g.textAlign='center';
+  g.fillText(prompt.slice(0,22).toUpperCase(),200,370);
+
+  return c;
+}
+
+function placeAI(ac){
+  const size=Math.min(cv.width,cv.height)*0.82;
+  const x=(cv.width-size)/2,y=(cv.height-size)/2;
+  ctx.drawImage(ac,x,y,size,size);
+  sm('cmsg','✅ ¡Sticker colocado! Personaliza encima 🎨','ok');
+}
+
+function dlS(){
+  const l=document.createElement('a');
+  l.download=`mi-sticker-${Date.now()}.png`;
+  l.href=cv.toDataURL('image/png');
+  l.click();
+  sm('cmsg','✅ PNG descargado!','ok');
+}
+
+// ── ENVÍO DE EMAIL ────────────────────────────────────────────────────────────
+async function sendE(){
+  if(!user){sm('cmsg','⚠️ Debes registrarte primero','w');return}
+  const btn=document.getElementById('sbtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span> Subiendo imagen...';
+
+  const imgData=cv.toDataURL('image/png');
+  // Extraer solo el base64 puro (sin el prefijo data:image/png;base64,)
+  const b64pure=imgData.split(',')[1];
+
+  let stickerUrl='';
+
+  // ── PASO 1: Subir imagen a Imgur (anónimo, sin API key) ──
+  try{
+    btn.innerHTML='<span class="spin"></span> Subiendo sticker...';
+    const fd=new FormData();
+    fd.append('image', b64pure);
+    fd.append('type','base64');
+    const r=await fetch('https://api.imgur.com/3/image',{
+      method:'POST',
+      headers:{'Authorization':'Client-ID 546c25a59c58ad7'},
+      body:fd
+    });
+    const j=await r.json();
+    if(j.success&&j.data&&j.data.link){
+      stickerUrl=j.data.link;
+    }
+  }catch(e){console.log('imgur err',e);}
+
+  // Si ImgBB falló, usar el base64 directamente como fallback
+  if(!stickerUrl){
+    stickerUrl=imgData;
+  }
+
+  // ── PASO 2: Enviar email con EmailJS usando la URL de la imagen ──
+  btn.innerHTML='<span class="spin"></span> Enviando correo...';
+  try{
+    emailjs.init('lvsoU7QhcSZFHGaNQ');
+    await emailjs.send('service_m87zb8x','template_kr27gth',{
+      to_email: DEST,
+      from_name: user.name,
+      from_email: user.email,
+      sticker_url: stickerUrl,
+      message: '🎨 Sticker creado por '+user.name+' ('+user.email+')\n\nVer imagen abajo 👇'
+    });
+    sm('cmsg','✅ ¡Sticker enviado a '+DEST+'! Revisa el correo 🎉','ok');
+    btn.disabled=false;btn.innerHTML='📧 Enviar sticker';
+    return;
+  }catch(ejsErr){
+    sm('cmsg','⚠️ Error EmailJS: '+ejsErr.text,'er');
+  }
+
+  // ── Fallback: Descarga + mailto ──
+  const lnk=document.createElement('a');
+  lnk.download='sticker-'+user.name+'.png';
+  lnk.href=imgData;lnk.click();
+  setTimeout(()=>{
+    const sub=encodeURIComponent('🎨 Sticker de '+user.name+' - Sticker Factory');
+    const body=encodeURIComponent('Hola!\n\nSoy '+user.name+' ('+user.email+') y te envío mi sticker.\nAdjunto el PNG descargado.\n\n✌️');
+    window.location.href='mailto:'+DEST+'?subject='+sub+'&body='+body;
+  },600);
+  sm('cmsg','📥 Descargado! Adjunta el PNG al email 📧','ok');
+  btn.disabled=false;btn.innerHTML='📧 Enviar sticker';
+}
+
+function doReg(){
+  const name=document.getElementById('rn').value.trim();
+  const email=document.getElementById('re').value.trim();
+  const pass=document.getElementById('rp').value;
+  if(!name||!email||!pass){sm('rmsg','⚠️ Completa todos los campos','w');return}
+  user={name,email};
+  document.getElementById('bname').textContent=name;
+  document.getElementById('ubadge').style.display='flex';
+  document.getElementById('regsec').style.display='none';
+  document.getElementById('appsec').style.display='block';
+  // Canvas necesita estar visible antes de leer clientWidth
+  setTimeout(function(){
+    initC();buildPal();buildEmoji();buildQTags();
+    sm('cmsg','¡Bienvenido '+name+'! 🎉 Dibuja, sube fotos o genera con IA 🎨','ok');
+  },50);
+}
+
+function sm(id,txt,type){
+  const el=document.getElementById(id);if(!el)return;
+  const cl={ok:'mok',er:'mer',in:'min',w:'mw'}[type]||'min';
+  el.innerHTML='<div class="msg '+cl+'">'+txt+'</div>';
+  if(type!=='in')setTimeout(()=>{el.innerHTML=''},5000)
+}
+
+window.addEventListener('resize',()=>{if(user){const id=ctx.getImageData(0,0,cv.width,cv.height);initC();ctx.putImageData(id,0,0)}});
+</script>
+</body>
+</html>
